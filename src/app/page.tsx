@@ -1,6 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { Globe, MapPin } from "lucide-react";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
@@ -212,11 +218,32 @@ export default function HomePage() {
           <FadeIn>
             <h2 className="text-3xl font-semibold">Where We Operate</h2>
             <p className="mx-auto mt-2 max-w-xl text-lg text-muted-foreground">
-              Based in Nairobi, Kenya, with routes across East Africa:{" "}
-              {countriesServed.join(", ")}.
+              Based in Nairobi, Kenya, with routes across East Africa.
             </p>
           </FadeIn>
-          <FadeInStagger className="mt-6 flex flex-wrap justify-center gap-3">
+
+          <FadeIn delay={0.1}>
+            <p className="mt-8 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+              Countries We Serve
+            </p>
+          </FadeIn>
+          <FadeInStagger className="mt-4 flex flex-wrap justify-center gap-3">
+            {countriesServed.map((country) => (
+              <FadeInStaggerItem key={country}>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2 text-base font-medium text-slate-900">
+                  <Globe className="size-4" aria-hidden="true" />
+                  {country}
+                </span>
+              </FadeInStaggerItem>
+            ))}
+          </FadeInStagger>
+
+          <FadeIn delay={0.2}>
+            <p className="mt-10 text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+              Kenyan Hubs
+            </p>
+          </FadeIn>
+          <FadeInStagger className="mt-4 flex flex-wrap justify-center gap-3">
             {serviceAreas.map((area) => (
               <FadeInStaggerItem key={area}>
                 <span className="inline-flex items-center gap-1.5 rounded-full border bg-background px-4 py-2 text-base text-muted-foreground transition-colors hover:border-amber-400 hover:text-amber-600">
@@ -236,19 +263,16 @@ export default function HomePage() {
               Frequently Asked Questions
             </h2>
           </FadeIn>
-          <FadeInStagger className="mt-8 space-y-6">
-            {faqs.map((faq) => (
-              <FadeInStaggerItem
-                key={faq.question}
-                className="rounded-lg border p-6"
-              >
-                <p className="text-lg font-semibold">{faq.question}</p>
-                <p className="mt-2 text-base text-muted-foreground">
-                  {faq.answer}
-                </p>
-              </FadeInStaggerItem>
-            ))}
-          </FadeInStagger>
+          <FadeIn delay={0.1}>
+            <Accordion className="mt-8 space-y-4">
+              {faqs.map((faq) => (
+                <AccordionItem key={faq.question} value={faq.question}>
+                  <AccordionTrigger>{faq.question}</AccordionTrigger>
+                  <AccordionPanel>{faq.answer}</AccordionPanel>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </FadeIn>
         </div>
         <script
           type="application/ld+json"
@@ -257,7 +281,7 @@ export default function HomePage() {
       </section>
 
       <FadeIn>
-        <section className="bg-gradient-to-r from-amber-500 to-orange-600 py-14 text-center text-slate-900">
+        <section className="bg-amber-500 py-14 text-center text-slate-900">
           <div className="mx-auto max-w-2xl px-4">
             <h2 className="text-3xl font-bold sm:text-4xl">
               Ready to move your cargo?
