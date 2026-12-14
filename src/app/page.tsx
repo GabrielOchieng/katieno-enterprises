@@ -120,14 +120,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-slate-900 py-10 text-white">
+      <section className="border-b bg-gradient-to-br from-amber-50 via-white to-white py-10">
         <FadeInStagger className="mx-auto grid max-w-4xl grid-cols-3 gap-6 px-4 text-center">
           {stats.map((stat) => (
             <FadeInStaggerItem key={stat.label}>
-              <p className="text-4xl font-bold text-amber-400 sm:text-5xl">
+              <p className="bg-gradient-to-r from-amber-500 to-orange-600 bg-clip-text text-4xl font-bold text-transparent sm:text-5xl">
                 {stat.value}
               </p>
-              <p className="mt-1 text-sm text-slate-300 sm:text-base">
+              <p className="mt-1 text-sm text-muted-foreground sm:text-base">
                 {stat.label}
               </p>
             </FadeInStaggerItem>
