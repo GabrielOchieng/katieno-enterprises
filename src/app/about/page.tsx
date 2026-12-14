@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/lib/site-config";
+import { PageHero } from "@/components/page-hero";
+import { iconMap } from "@/lib/icon-map";
+import { aboutValues, siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "About",
@@ -7,21 +9,44 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16">
-      <h1 className="text-3xl font-bold tracking-tight">
-        About {siteConfig.name}
-      </h1>
-      <div className="mt-6 space-y-4 text-muted-foreground">
-        <p>
-          {siteConfig.name} is a freight and haulage company moving cargo
-          reliably across the region. Our fleet and team are built around one
-          goal: getting your goods where they need to be, on time and
-          intact.
-        </p>
-        <p>
-          Placeholder copy &mdash; replace with the company&apos;s real
-          history, fleet size, certifications, and values once available.
-        </p>
+    <div>
+      <PageHero
+        title={`About ${siteConfig.name}`}
+        description="A freight and haulage company built around getting your cargo where it needs to be."
+      />
+      <div className="mx-auto max-w-3xl px-4 py-16">
+        <div className="space-y-4 text-muted-foreground">
+          <p>
+            {siteConfig.name} moves cargo across the region for businesses
+            that need their goods to arrive on time and intact. We work
+            directly with each customer to plan the route, timing, and
+            vehicle type their shipment actually needs &mdash; rather than
+            fitting every job into one fixed service.
+          </p>
+          <p>
+            Whether it&apos;s a single pallet or a full truckload, our
+            approach is the same: clear communication before the job starts,
+            careful handling in transit, and a straightforward point of
+            contact throughout.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-3">
+          {aboutValues.map((value) => {
+            const Icon = iconMap[value.icon];
+            return (
+              <div key={value.title} className="rounded-lg border p-6">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-slate-900">
+                  <Icon className="size-5 text-amber-400" aria-hidden="true" />
+                </div>
+                <p className="mt-4 font-semibold">{value.title}</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {value.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

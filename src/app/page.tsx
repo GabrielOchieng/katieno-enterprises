@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MapPin } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
@@ -6,48 +7,97 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { serviceAreas, services, siteConfig } from "@/lib/site-config";
+import { iconMap } from "@/lib/icon-map";
+import { serviceAreas, services, siteConfig, valueProps } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
 
 export default function HomePage() {
   return (
     <div>
-      <section className="mx-auto max-w-6xl px-4 py-20 text-center">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-          {siteConfig.tagline}
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-          {siteConfig.name} moves your cargo safely and on schedule &mdash;
-          from long-haul trucking to last-mile delivery.
-        </p>
-        <div className="mt-8 flex justify-center gap-4">
-          <Link href="/contact" className={buttonVariants({ size: "lg" })}>
-            Request a Quote
-          </Link>
-          <Link
-            href="/services"
-            className={buttonVariants({ variant: "outline", size: "lg" })}
-          >
-            View Services
-          </Link>
+      <section className="relative overflow-hidden bg-slate-900 text-white">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 1px 1px, rgba(251,191,36,0.6) 1px, transparent 0)",
+            backgroundSize: "28px 28px",
+          }}
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-6xl px-4 py-24 text-center">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            {siteConfig.tagline}
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-slate-300">
+            {siteConfig.name} moves your cargo safely and on schedule &mdash;
+            from long-haul trucking to last-mile delivery.
+          </p>
+          <div className="mt-8 flex justify-center gap-4">
+            <Link
+              href="/contact"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "bg-amber-500 text-slate-900 hover:bg-amber-400",
+              )}
+            >
+              Request a Quote
+            </Link>
+            <Link
+              href="/services"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "border-white/30 bg-transparent text-white hover:bg-white/10",
+              )}
+            >
+              View Services
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="border-t bg-muted/30 py-16">
+      <section className="border-b py-12">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-2 lg:grid-cols-4">
+          {valueProps.map((prop) => {
+            const Icon = iconMap[prop.icon];
+            return (
+              <div key={prop.title} className="flex gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-amber-100">
+                  <Icon className="size-5 text-amber-700" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="font-semibold">{prop.title}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {prop.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="bg-muted/30 py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-2xl font-semibold">What We Do</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((service) => (
-              <Card key={service.slug}>
-                <CardHeader>
-                  <CardTitle className="text-base">{service.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    {service.summary}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
+            {services.map((service) => {
+              const Icon = iconMap[service.icon];
+              return (
+                <Card key={service.slug} className="border-t-4 border-t-amber-500">
+                  <CardHeader>
+                    <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-slate-900">
+                      <Icon className="size-5 text-amber-400" aria-hidden="true" />
+                    </div>
+                    <CardTitle className="text-base">{service.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground">
+                      {service.summary}
+                    </p>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -62,8 +112,9 @@ export default function HomePage() {
             {serviceAreas.map((area) => (
               <span
                 key={area}
-                className="rounded-full border px-4 py-1 text-sm text-muted-foreground"
+                className="inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm text-muted-foreground"
               >
+                <MapPin className="size-3.5 text-amber-500" aria-hidden="true" />
                 {area}
               </span>
             ))}
