@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mail, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { PageHero } from "@/components/page-hero";
+import { FadeIn } from "@/components/motion-fade-in";
 import { Card, CardContent } from "@/components/ui/card";
 import { siteConfig } from "@/lib/site-config";
 
@@ -17,21 +18,23 @@ export default function ContactPage() {
         description="Tell us about your cargo and route, and we'll get back to you with a quote."
       />
       <div className="mx-auto max-w-2xl px-4 py-16">
-        <Card className="border-t-4 border-t-amber-500">
-          <CardContent className="pt-6">
-            <ContactForm />
-          </CardContent>
-        </Card>
-        <div className="mt-10 flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:gap-6">
-          <span className="flex items-center gap-2">
-            <Phone className="size-4 text-amber-500" aria-hidden="true" />
-            {siteConfig.phone}
-          </span>
-          <span className="flex items-center gap-2">
-            <Mail className="size-4 text-amber-500" aria-hidden="true" />
-            {siteConfig.email}
-          </span>
-        </div>
+        <FadeIn>
+          <Card className="border-t-4 border-t-amber-500">
+            <CardContent className="pt-6">
+              <ContactForm />
+            </CardContent>
+          </Card>
+          <div className="mt-10 flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:gap-6">
+            <span className="flex items-center gap-2">
+              <Phone className="size-4 text-amber-500" aria-hidden="true" />
+              {siteConfig.phone}
+            </span>
+            <span className="flex items-center gap-2">
+              <Mail className="size-4 text-amber-500" aria-hidden="true" />
+              {siteConfig.email}
+            </span>
+          </div>
+        </FadeIn>
       </div>
     </div>
   );
