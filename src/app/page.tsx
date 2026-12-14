@@ -41,7 +41,7 @@ export default function HomePage() {
             </h1>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <p className="mx-auto mt-4 max-w-2xl text-slate-200">
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-200">
               {siteConfig.name} moves your cargo safely and on schedule &mdash;
               from long-haul trucking to last-mile delivery.
             </p>
@@ -81,8 +81,8 @@ export default function HomePage() {
                   <Icon className="size-5 text-white" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="font-semibold">{prop.title}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">
+                  <p className="text-lg font-semibold">{prop.title}</p>
+                  <p className="mt-1 text-base text-muted-foreground">
                     {prop.description}
                   </p>
                 </div>
@@ -95,7 +95,7 @@ export default function HomePage() {
       <section className="bg-muted/30 py-16">
         <div className="mx-auto max-w-6xl px-4">
           <FadeIn>
-            <h2 className="text-2xl font-semibold">What We Do</h2>
+            <h2 className="text-3xl font-semibold">What We Do</h2>
           </FadeIn>
           <FadeInStagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => {
@@ -107,10 +107,10 @@ export default function HomePage() {
                       <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-orange-500">
                         <Icon className="size-5 text-white" aria-hidden="true" />
                       </div>
-                      <CardTitle className="text-base">{service.title}</CardTitle>
+                      <CardTitle className="text-lg">{service.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-base text-muted-foreground">
                         {service.summary}
                       </p>
                     </CardContent>
@@ -125,16 +125,16 @@ export default function HomePage() {
       <section className="py-16">
         <div className="mx-auto max-w-6xl px-4 text-center">
           <FadeIn>
-            <h2 className="text-2xl font-semibold">Where We Operate</h2>
-            <p className="mx-auto mt-2 max-w-xl text-muted-foreground">
+            <h2 className="text-3xl font-semibold">Where We Operate</h2>
+            <p className="mx-auto mt-2 max-w-xl text-lg text-muted-foreground">
               Serving major hubs and extending reach into surrounding regions.
             </p>
           </FadeIn>
           <FadeInStagger className="mt-6 flex flex-wrap justify-center gap-3">
             {serviceAreas.map((area) => (
               <FadeInStaggerItem key={area}>
-                <span className="inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm text-muted-foreground transition-colors hover:border-amber-400 hover:text-amber-600">
-                  <MapPin className="size-3.5 text-amber-500" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-base text-muted-foreground transition-colors hover:border-amber-400 hover:text-amber-600">
+                  <MapPin className="size-4 text-amber-500" aria-hidden="true" />
                   {area}
                 </span>
               </FadeInStaggerItem>
@@ -146,10 +146,10 @@ export default function HomePage() {
       <FadeIn>
         <section className="bg-gradient-to-r from-amber-500 to-orange-600 py-14 text-center text-slate-900">
           <div className="mx-auto max-w-2xl px-4">
-            <h2 className="text-2xl font-bold sm:text-3xl">
+            <h2 className="text-3xl font-bold sm:text-4xl">
               Ready to move your cargo?
             </h2>
-            <p className="mt-2 text-slate-900/80">
+            <p className="mt-2 text-lg text-slate-900/80">
               Get a straightforward quote from the people who&apos;ll plan your
               route.
             </p>
