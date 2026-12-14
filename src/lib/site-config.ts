@@ -18,7 +18,7 @@ export const services = [
   {
     slug: "long-haul-trucking",
     title: "Long-Haul Trucking",
-    icon: "Truck",
+    icon: "Trailer",
     summary:
       "Cross-country freight transport for bulk and palletized cargo, scaled to the size of your shipment.",
     details: [
