@@ -12,7 +12,7 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-2 font-bold tracking-tight text-slate-900"
         >
-          <Image src="/logo-mark.svg" alt="" width={28} height={28} />
+          <Image src="/logo-mark.png" alt="" width={28} height={28} />
           {siteConfig.name}
         </Link>
         <nav className="hidden items-center gap-6 md:flex">

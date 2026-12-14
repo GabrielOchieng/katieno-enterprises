@@ -11,7 +11,7 @@ const organizationJsonLd = {
   name: siteConfig.name,
   description: siteConfig.description,
   url: siteConfig.url,
-  logo: `${siteConfig.url}/logo-mark.svg`,
+  logo: `${siteConfig.url}/logo-mark.png`,
   telephone: siteConfig.phone,
   email: siteConfig.email,
   address: {
