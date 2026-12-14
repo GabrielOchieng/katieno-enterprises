@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
 import { iconMap } from "@/lib/icon-map";
 import { aboutValues, siteConfig } from "@/lib/site-config";
@@ -14,21 +15,32 @@ export default function AboutPage() {
         title={`About ${siteConfig.name}`}
         description="A freight and haulage company built around getting your cargo where it needs to be."
       />
-      <div className="mx-auto max-w-3xl px-4 py-16">
-        <div className="space-y-4 text-muted-foreground">
-          <p>
-            {siteConfig.name} moves cargo across the region for businesses
-            that need their goods to arrive on time and intact. We work
-            directly with each customer to plan the route, timing, and
-            vehicle type their shipment actually needs &mdash; rather than
-            fitting every job into one fixed service.
-          </p>
-          <p>
-            Whether it&apos;s a single pallet or a full truckload, our
-            approach is the same: clear communication before the job starts,
-            careful handling in transit, and a straightforward point of
-            contact throughout.
-          </p>
+      <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div className="space-y-4 text-muted-foreground">
+            <p>
+              {siteConfig.name} moves cargo across the region for businesses
+              that need their goods to arrive on time and intact. We work
+              directly with each customer to plan the route, timing, and
+              vehicle type their shipment actually needs &mdash; rather than
+              fitting every job into one fixed service.
+            </p>
+            <p>
+              Whether it&apos;s a single pallet or a full truckload, our
+              approach is the same: clear communication before the job
+              starts, careful handling in transit, and a straightforward
+              point of contact throughout.
+            </p>
+          </div>
+          <div className="relative aspect-4/3 overflow-hidden rounded-lg">
+            <Image
+              src="/images/about-loading.jpg"
+              alt="Workers loading cargo onto a truck at a rural depot"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-3">

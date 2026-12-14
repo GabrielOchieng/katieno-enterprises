@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -15,13 +16,16 @@ export default function HomePage() {
   return (
     <div>
       <section className="relative overflow-hidden bg-slate-900 text-white">
+        <Image
+          src="/images/hero-highway-truck.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-40"
+        />
         <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(251,191,36,0.6) 1px, transparent 0)",
-            backgroundSize: "28px 28px",
-          }}
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-slate-900/60"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl px-4 py-24 text-center">

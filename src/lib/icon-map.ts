@@ -6,6 +6,7 @@ import {
   Settings2,
   ShieldCheck,
   Target,
+  Trailer,
   Truck,
   Warehouse,
   Container,
@@ -14,6 +15,7 @@ import {
 
 export const iconMap = {
   Truck,
+  Trailer,
   PackageCheck,
   Warehouse,
   Container,
