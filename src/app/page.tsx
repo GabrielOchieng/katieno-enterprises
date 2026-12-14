@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export default function HomePage() {
   return (
     <div>
-      <section className="relative overflow-hidden bg-slate-900 text-white">
+      <section className="relative min-h-[640px] overflow-hidden bg-slate-900 text-white">
         <Image
           src="/images/hero-highway-truck.jpg"
           alt=""
@@ -28,7 +28,7 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-slate-900/60"
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-6xl px-4 py-24 text-center">
+        <div className="relative mx-auto flex min-h-[640px] max-w-6xl flex-col items-center justify-center px-4 py-24 text-center">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
             {siteConfig.tagline}
           </h1>
