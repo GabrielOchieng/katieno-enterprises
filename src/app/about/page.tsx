@@ -34,8 +34,8 @@ export default function AboutPage() {
           </div>
           <div className="relative aspect-4/3 overflow-hidden rounded-lg">
             <Image
-              src="/images/about-loading.jpg"
-              alt="Workers loading cargo onto a truck at a rural depot"
+              src="/images/about-trailer.jpg"
+              alt="Truck and trailer carrying containers along a coastal highway"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
