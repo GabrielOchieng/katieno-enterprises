@@ -1,0 +1,30 @@
+# Katieno Enterprises
+
+> Freight and haulage company based in Nairobi, Kenya, operating across East Africa.
+
+Katieno Enterprises moves cargo for businesses across East Africa, planning routes, timing, and vehicle type around each customer's shipment rather than fitting every job into one fixed service.
+
+## Coverage
+
+Countries served: Kenya, Uganda, Tanzania, Rwanda, Burundi, South Sudan, DR Congo.
+Kenyan hubs: Nairobi, Mombasa, Kisumu, Nakuru, Eldoret, Thika, extending into surrounding areas on request.
+
+## Services
+
+- Long-Haul Trucking: cross-country freight transport for bulk and palletized cargo.
+- Last-Mile Delivery: door-to-door delivery into urban and rural destinations.
+- Warehousing & Distribution: short- and long-term storage with pick-and-pack support.
+- Heavy Equipment Transport: flatbed and low-bed transport for construction, agricultural, and industrial equipment.
+
+## Contact
+
+- Phone: +254 700 000 000
+- Email: info@katieno.co.ke
+- Address: Industrial Area, Nairobi, Kenya
+
+## Pages
+
+- /services: full service list and details
+- /service-areas: cities and countries served
+- /about: company background and values
+- /contact: request a quote

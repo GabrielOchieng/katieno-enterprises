@@ -1,9 +1,13 @@
 export const siteConfig = {
   name: "Katieno Enterprises",
-  tagline: "Reliable freight & haulage across the region",
+  tagline: "Reliable freight & haulage across East Africa",
+  description:
+    "Katieno Enterprises moves freight across East Africa — long-haul trucking, last-mile delivery, warehousing, and heavy equipment transport, planned and run by a team you can talk to directly.",
   phone: "+254 700 000 000",
   email: "info@katieno.co.ke",
   address: "Industrial Area, Nairobi, Kenya",
+  // Placeholder until a production domain is registered — update before launch.
+  url: "https://katieno.co.ke",
 } as const;
 
 export const navLinks = [
@@ -120,4 +124,37 @@ export const serviceAreas = [
   "Nakuru",
   "Eldoret",
   "Thika",
+] as const;
+
+export const countriesServed = [
+  "Kenya",
+  "Uganda",
+  "Tanzania",
+  "Rwanda",
+  "Burundi",
+  "South Sudan",
+  "DR Congo",
+] as const;
+
+export const faqs = [
+  {
+    question: "What areas does Katieno Enterprises serve?",
+    answer:
+      "We're based in Nairobi, Kenya, and run routes across East Africa, including Kenya, Uganda, Tanzania, Rwanda, Burundi, South Sudan, and DR Congo. Within Kenya we operate out of major hubs including Nairobi, Mombasa, Kisumu, Nakuru, Eldoret, and Thika, extending into surrounding areas on request.",
+  },
+  {
+    question: "What types of cargo can you transport?",
+    answer:
+      "From single pallets to full truckloads, including bulk and palletized goods, time-sensitive last-mile deliveries, and oversized construction, agricultural, or industrial equipment that needs flatbed or low-bed transport.",
+  },
+  {
+    question: "How do I get a quote?",
+    answer:
+      "Tell us about your cargo, pickup and delivery points, and timing through our contact form or by phone. We'll get back to you with a straightforward quote and recommend the right service for your shipment.",
+  },
+  {
+    question: "Do you offer storage as well as transport?",
+    answer:
+      "Yes. We offer short- and long-term warehousing with pick-and-pack support, coordinated directly into our own delivery routes so your goods move on without a separate handoff.",
+  },
 ] as const;

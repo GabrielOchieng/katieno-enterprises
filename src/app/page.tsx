@@ -10,8 +10,57 @@ import {
 } from "@/components/ui/card";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/motion-fade-in";
 import { iconMap } from "@/lib/icon-map";
-import { serviceAreas, services, siteConfig, valueProps } from "@/lib/site-config";
+import {
+  countriesServed,
+  faqs,
+  serviceAreas,
+  services,
+  siteConfig,
+  valueProps,
+} from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+
+const stats = [
+  { value: `${countriesServed.length}`, label: "Countries served" },
+  { value: `${serviceAreas.length}+`, label: "Regional hubs in Kenya" },
+  { value: `${services.length}`, label: "Service lines" },
+] as const;
+
+const processSteps = [
+  {
+    title: "Tell us about your cargo",
+    description:
+      "Share what you're moving, pickup and delivery points, and timing through our contact form or by phone.",
+  },
+  {
+    title: "We plan the route",
+    description:
+      "We match the vehicle, route, and schedule to your shipment and send back a straightforward quote.",
+  },
+  {
+    title: "Pickup and transport",
+    description:
+      "Your cargo is collected and moved under the same consistent handling process, every run.",
+  },
+  {
+    title: "Delivered, confirmed",
+    description:
+      "We deliver to the agreed point and confirm with you directly — no guessing where things stand.",
+  },
+] as const;
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
 
 export default function HomePage() {
   return (
@@ -71,6 +120,21 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="bg-slate-900 py-10 text-white">
+        <FadeInStagger className="mx-auto grid max-w-4xl grid-cols-3 gap-6 px-4 text-center">
+          {stats.map((stat) => (
+            <FadeInStaggerItem key={stat.label}>
+              <p className="text-4xl font-bold text-amber-400 sm:text-5xl">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-sm text-slate-300 sm:text-base">
+                {stat.label}
+              </p>
+            </FadeInStaggerItem>
+          ))}
+        </FadeInStagger>
+      </section>
+
       <section className="border-b py-12">
         <FadeInStagger className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-2 lg:grid-cols-4">
           {valueProps.map((prop) => {
@@ -123,17 +187,39 @@ export default function HomePage() {
       </section>
 
       <section className="py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <FadeIn>
+            <h2 className="text-3xl font-semibold">How It Works</h2>
+          </FadeIn>
+          <FadeInStagger className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map((step, index) => (
+              <FadeInStaggerItem key={step.title} className="relative">
+                <div className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-base font-bold text-white shadow-md shadow-amber-500/30">
+                  {index + 1}
+                </div>
+                <p className="mt-4 text-lg font-semibold">{step.title}</p>
+                <p className="mt-1 text-base text-muted-foreground">
+                  {step.description}
+                </p>
+              </FadeInStaggerItem>
+            ))}
+          </FadeInStagger>
+        </div>
+      </section>
+
+      <section className="bg-muted/30 py-16">
         <div className="mx-auto max-w-6xl px-4 text-center">
           <FadeIn>
             <h2 className="text-3xl font-semibold">Where We Operate</h2>
             <p className="mx-auto mt-2 max-w-xl text-lg text-muted-foreground">
-              Serving major hubs and extending reach into surrounding regions.
+              Based in Nairobi, Kenya, with routes across East Africa:{" "}
+              {countriesServed.join(", ")}.
             </p>
           </FadeIn>
           <FadeInStagger className="mt-6 flex flex-wrap justify-center gap-3">
             {serviceAreas.map((area) => (
               <FadeInStaggerItem key={area}>
-                <span className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-base text-muted-foreground transition-colors hover:border-amber-400 hover:text-amber-600">
+                <span className="inline-flex items-center gap-1.5 rounded-full border bg-background px-4 py-2 text-base text-muted-foreground transition-colors hover:border-amber-400 hover:text-amber-600">
                   <MapPin className="size-4 text-amber-500" aria-hidden="true" />
                   {area}
                 </span>
@@ -141,6 +227,33 @@ export default function HomePage() {
             ))}
           </FadeInStagger>
         </div>
+      </section>
+
+      <section className="py-16">
+        <div className="mx-auto max-w-3xl px-4">
+          <FadeIn>
+            <h2 className="text-center text-3xl font-semibold">
+              Frequently Asked Questions
+            </h2>
+          </FadeIn>
+          <FadeInStagger className="mt-8 space-y-6">
+            {faqs.map((faq) => (
+              <FadeInStaggerItem
+                key={faq.question}
+                className="rounded-lg border p-6"
+              >
+                <p className="text-lg font-semibold">{faq.question}</p>
+                <p className="mt-2 text-base text-muted-foreground">
+                  {faq.answer}
+                </p>
+              </FadeInStaggerItem>
+            ))}
+          </FadeInStagger>
+        </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
       </section>
 
       <FadeIn>

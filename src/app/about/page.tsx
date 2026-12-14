@@ -20,7 +20,7 @@ export default function AboutPage() {
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <FadeIn className="space-y-4 text-muted-foreground">
             <p>
-              {siteConfig.name} moves cargo across the region for businesses
+              {siteConfig.name} moves cargo across East Africa for businesses
               that need their goods to arrive on time and intact. We work
               directly with each customer to plan the route, timing, and
               vehicle type their shipment actually needs &mdash; rather than
