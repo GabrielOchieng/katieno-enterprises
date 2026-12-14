@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
+import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/motion-fade-in";
 import { iconMap } from "@/lib/icon-map";
 import { aboutValues, siteConfig } from "@/lib/site-config";
 
@@ -17,7 +18,7 @@ export default function AboutPage() {
       />
       <div className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div className="space-y-4 text-muted-foreground">
+          <FadeIn className="space-y-4 text-muted-foreground">
             <p>
               {siteConfig.name} moves cargo across the region for businesses
               that need their goods to arrive on time and intact. We work
@@ -31,8 +32,11 @@ export default function AboutPage() {
               starts, careful handling in transit, and a straightforward
               point of contact throughout.
             </p>
-          </div>
-          <div className="relative aspect-4/3 overflow-hidden rounded-lg">
+          </FadeIn>
+          <FadeIn
+            delay={0.1}
+            className="relative aspect-4/3 overflow-hidden rounded-lg"
+          >
             <Image
               src="/images/about-trailer.jpg"
               alt="Truck and trailer carrying containers along a coastal highway"
@@ -40,25 +44,28 @@ export default function AboutPage() {
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
-          </div>
+          </FadeIn>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-3">
+        <FadeInStagger className="mt-12 grid gap-6 sm:grid-cols-3">
           {aboutValues.map((value) => {
             const Icon = iconMap[value.icon];
             return (
-              <div key={value.title} className="rounded-lg border p-6">
-                <div className="flex size-10 items-center justify-center rounded-lg bg-slate-900">
-                  <Icon className="size-5 text-amber-400" aria-hidden="true" />
+              <FadeInStaggerItem
+                key={value.title}
+                className="rounded-lg border p-6 transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-500/10"
+              >
+                <div className="flex size-10 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-orange-500">
+                  <Icon className="size-5 text-white" aria-hidden="true" />
                 </div>
                 <p className="mt-4 font-semibold">{value.title}</p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {value.description}
                 </p>
-              </div>
+              </FadeInStaggerItem>
             );
           })}
-        </div>
+        </FadeInStagger>
       </div>
     </div>
   );
