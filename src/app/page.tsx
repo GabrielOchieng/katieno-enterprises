@@ -22,7 +22,7 @@ export default function HomePage() {
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-40"
+          className="object-cover object-[center_65%] opacity-40"
         />
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-slate-900/60"
