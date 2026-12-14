@@ -81,7 +81,7 @@ export default function HomePage() {
           className="object-cover object-[center_65%]"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 from-0% via-black/45 via-45% to-black/5 to-100%"
           aria-hidden="true"
         />
         <div className="relative mx-auto flex min-h-[640px] max-w-6xl flex-col items-center justify-center px-4 py-24 text-center">
@@ -116,7 +116,7 @@ export default function HomePage() {
                 href="/services"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "border-white/40 bg-white/10 text-white backdrop-blur-sm transition-transform hover:scale-105 hover:bg-white/20",
+                  "border-white/40 bg-white/10 text-white backdrop-blur-sm transition-transform hover:scale-105 hover:bg-white/20 hover:text-white",
                 )}
               >
                 View Services

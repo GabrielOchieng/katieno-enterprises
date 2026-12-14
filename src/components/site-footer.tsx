@@ -12,7 +12,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
         <div>
           <p className="flex items-center gap-2 text-lg font-semibold text-slate-900">
-            <Image src="/logo-mark.svg" alt="" width={28} height={28} />
+            <Image src="/logo-mark.png" alt="" width={28} height={28} />
             {siteConfig.name}
           </p>
           <p className="mt-2 text-sm text-slate-900/80">{siteConfig.tagline}</p>
