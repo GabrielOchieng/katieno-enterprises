@@ -52,10 +52,10 @@ export default function ServicesPage() {
 
         <FadeIn
           delay={0.1}
-          className="mt-12 rounded-lg bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 px-8 py-10 text-center text-white"
+          className="mt-12 rounded-lg bg-gradient-to-r from-amber-500 to-orange-600 px-8 py-10 text-center text-slate-900"
         >
           <h2 className="text-xl font-semibold">Not sure which service fits?</h2>
-          <p className="mt-2 text-slate-300">
+          <p className="mt-2 text-slate-900/80">
             Tell us about your cargo and route, and we&apos;ll recommend the
             right option.
           </p>
@@ -63,7 +63,7 @@ export default function ServicesPage() {
             href="/contact"
             className={cn(
               buttonVariants(),
-              "mt-6 bg-gradient-to-r from-amber-400 to-orange-500 font-semibold text-slate-900 shadow-lg shadow-amber-500/30 transition-transform hover:scale-105 hover:from-amber-300 hover:to-orange-400",
+              "mt-6 bg-slate-900 font-semibold text-white shadow-lg shadow-slate-900/20 transition-transform hover:scale-105 hover:bg-slate-800",
             )}
           >
             Request a Quote
