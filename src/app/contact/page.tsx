@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Mail, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
+import { PageHero } from "@/components/page-hero";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -8,19 +10,24 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-2xl px-4 py-16">
-      <h1 className="text-3xl font-bold tracking-tight">Request a Quote</h1>
-      <p className="mt-2 text-muted-foreground">
-        Tell us about your cargo and route, and we&apos;ll get back to you
-        with a quote.
-      </p>
-      <div className="mt-8">
+    <div>
+      <PageHero
+        title="Request a Quote"
+        description="Tell us about your cargo and route, and we'll get back to you with a quote."
+      />
+      <div className="mx-auto max-w-2xl px-4 py-16">
         <ContactForm />
+        <div className="mt-10 flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:gap-6">
+          <span className="flex items-center gap-2">
+            <Phone className="size-4 text-amber-500" aria-hidden="true" />
+            {siteConfig.phone}
+          </span>
+          <span className="flex items-center gap-2">
+            <Mail className="size-4 text-amber-500" aria-hidden="true" />
+            {siteConfig.email}
+          </span>
+        </div>
       </div>
-      <p className="mt-10 text-sm text-muted-foreground">
-        Prefer to talk directly? Call {siteConfig.phone} or email{" "}
-        {siteConfig.email}.
-      </p>
     </div>
   );
 }
