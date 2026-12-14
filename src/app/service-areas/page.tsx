@@ -3,8 +3,8 @@ import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { PageHero } from "@/components/page-hero";
-import { FadeInStagger, FadeInStaggerItem } from "@/components/motion-fade-in";
-import { serviceAreas } from "@/lib/site-config";
+import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/motion-fade-in";
+import { countriesServed, serviceAreas } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Service Areas",
@@ -15,10 +15,26 @@ export default function ServiceAreasPage() {
     <div>
       <PageHero
         title="Service Areas"
-        description="We operate out of major regional hubs and extend routes into surrounding areas on request."
+        description="We're based in Kenya and run routes across East Africa, extending into surrounding areas on request."
       />
       <div className="mx-auto max-w-6xl px-4 py-16">
-        <FadeInStagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <FadeIn>
+          <h2 className="text-xl font-semibold">Countries We Serve</h2>
+        </FadeIn>
+        <FadeInStagger className="mt-4 flex flex-wrap gap-3">
+          {countriesServed.map((country) => (
+            <FadeInStaggerItem key={country}>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2 font-medium text-slate-900">
+                {country}
+              </span>
+            </FadeInStaggerItem>
+          ))}
+        </FadeInStagger>
+
+        <FadeIn delay={0.1}>
+          <h2 className="mt-12 text-xl font-semibold">Kenyan Hubs</h2>
+        </FadeIn>
+        <FadeInStagger className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {serviceAreas.map((area) => (
             <FadeInStaggerItem key={area}>
               <Card className="border-t-4 border-t-amber-500 transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-500/10">

@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Truck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { navLinks, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-2 font-bold tracking-tight text-slate-900"
         >
-          <Truck className="size-5 text-orange-500" aria-hidden="true" />
+          <Image src="/logo-mark.svg" alt="" width={28} height={28} />
           {siteConfig.name}
         </Link>
         <nav className="hidden items-center gap-6 md:flex">

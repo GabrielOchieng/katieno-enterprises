@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone, Truck } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { navLinks, siteConfig } from "@/lib/site-config";
 
 // Static (not Date.now()) so this page can be fully prerendered; bump yearly.
@@ -11,7 +12,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
         <div>
           <p className="flex items-center gap-2 text-lg font-semibold text-white">
-            <Truck className="size-5 text-amber-400" aria-hidden="true" />
+            <Image src="/logo-mark.svg" alt="" width={28} height={28} />
             {siteConfig.name}
           </p>
           <p className="mt-2 text-sm">{siteConfig.tagline}</p>
