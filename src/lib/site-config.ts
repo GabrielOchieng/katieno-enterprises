@@ -8,8 +8,7 @@ export const siteConfig = {
   whatsapp: "254725376635",
   email: "info@katieno.co.ke",
   address: "Industrial Area, Nairobi, Kenya",
-  // Placeholder until a production domain is registered — update before launch.
-  url: "https://katieno.co.ke",
+  url: "https://katieno-enterprises.com",
 } as const;
 
 export const navLinks = [
