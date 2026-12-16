@@ -171,13 +171,27 @@ export default function HomePage() {
 
       <section className="border-b py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <FadeIn>
-            <h2 className="text-3xl font-semibold">Our Fleet, Your Freight</h2>
-            <p className="mt-2 max-w-2xl text-muted-foreground">
-              We run our own vehicles rather than brokering to third parties,
-              so we can match the right capacity to each job.
-            </p>
-          </FadeIn>
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <FadeIn>
+              <h2 className="text-3xl font-semibold">Our Fleet, Your Freight</h2>
+              <p className="mt-2 max-w-2xl text-muted-foreground">
+                We run our own vehicles rather than brokering to third
+                parties, so we can match the right capacity to each job.
+              </p>
+            </FadeIn>
+            <FadeIn
+              delay={0.1}
+              className="relative aspect-4/3 overflow-hidden rounded-lg"
+            >
+              <Image
+                src="/images/fleet/fleet-yard.jpg"
+                alt="A line of trucks and trailers parked in a yard at sunrise"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </FadeIn>
+          </div>
           <div className="mt-8">
             <FleetShowcase />
           </div>
