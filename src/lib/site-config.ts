@@ -32,6 +32,23 @@ export const services = [
       "Flexible scheduling, including recurring weekly runs",
       "Careful handling from pickup through to delivery",
     ],
+    applications: [
+      "Bulk and palletized goods moving between cities or countries",
+      "Recurring weekly or monthly freight runs",
+      "Cross-border cargo within our East African service area",
+    ],
+    faqs: [
+      {
+        question: "Can you handle recurring, scheduled runs?",
+        answer:
+          "Yes. Many of our long-haul customers run weekly or monthly routes with us — we plan the schedule around your supply chain rather than one-off trips.",
+      },
+      {
+        question: "Do you cross borders into neighbouring countries?",
+        answer:
+          "Yes, we run long-haul routes across our East African service area — Kenya, Uganda, Tanzania, Rwanda, Burundi, South Sudan, and DR Congo.",
+      },
+    ],
   },
   {
     slug: "last-mile-delivery",
@@ -43,6 +60,23 @@ export const services = [
       "Door-to-door delivery for smaller, time-sensitive loads",
       "Local knowledge of routes outside major road networks",
       "Direct coordination with your team on delivery windows",
+    ],
+    applications: [
+      "Time-sensitive deliveries to urban addresses",
+      "Final-leg delivery into rural or harder-to-reach locations",
+      "Smaller loads that don't need a full truckload",
+    ],
+    faqs: [
+      {
+        question: "What size of load do you handle for last-mile delivery?",
+        answer:
+          "From single parcels and pallets up to smaller truckloads — we size the vehicle to the job rather than requiring a minimum load.",
+      },
+      {
+        question: "Can you deliver outside major towns?",
+        answer:
+          "Yes — our local route knowledge covers rural and harder-to-reach destinations beyond the main urban centres.",
+      },
     ],
   },
   {
@@ -56,6 +90,23 @@ export const services = [
       "Pick-and-pack support ahead of onward distribution",
       "Coordinated handoff into our own delivery routes",
     ],
+    applications: [
+      "Overflow or seasonal inventory storage",
+      "Staging goods ahead of distribution to multiple destinations",
+      "Pick-and-pack fulfillment before onward delivery",
+    ],
+    faqs: [
+      {
+        question: "Do you offer both short- and long-term storage?",
+        answer:
+          "Yes, we offer short- and long-term warehousing with pick-and-pack support, coordinated directly into our own delivery routes.",
+      },
+      {
+        question: "Can storage and delivery be handled as one job?",
+        answer:
+          "Yes — goods move from storage straight into our own distribution routes without a separate handoff to another carrier.",
+      },
+    ],
   },
   {
     slug: "heavy-equipment-transport",
@@ -67,6 +118,23 @@ export const services = [
       "Flatbed and low-bed capacity for oversized loads",
       "Experience moving construction and agricultural machinery",
       "Route and permit planning for heavy or wide cargo",
+    ],
+    applications: [
+      "Construction machinery and site equipment",
+      "Agricultural equipment and implements",
+      "Oversized or industrial cargo needing flatbed/low-bed transport",
+    ],
+    faqs: [
+      {
+        question: "Do you handle permits for oversized loads?",
+        answer:
+          "Yes, we plan the route and handle the permit requirements for heavy or wide cargo as part of the job.",
+      },
+      {
+        question: "What kind of equipment can you transport?",
+        answer:
+          "Construction, agricultural, and industrial machinery that needs flatbed or low-bed capacity — tell us the equipment and dimensions and we'll confirm the right setup.",
+      },
     ],
   },
 ] as const;
@@ -80,9 +148,9 @@ export const valueProps = [
   },
   {
     icon: "Truck",
-    title: "Flexible Capacity",
+    title: "Company-Owned Fleet",
     description:
-      "From single pallets to full truckloads, matched to what your cargo actually needs.",
+      "We operate our own fleet, from single pallets to full truckloads, matched to what your cargo actually needs.",
   },
   {
     icon: "Handshake",
