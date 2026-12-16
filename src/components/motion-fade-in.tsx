@@ -1,11 +1,18 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 const variants: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0 },
+};
+
+// Reduced-motion users still get the opacity fade (a cross-fade reads as a
+// state change, not motion); only the y-translate is dropped.
+const reducedVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1 },
 };
 
 export function FadeIn({
@@ -17,13 +24,14 @@ export function FadeIn({
   delay?: number;
   className?: string;
 }) {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.5, delay, ease: "easeOut" }}
-      variants={variants}
+      variants={prefersReducedMotion ? reducedVariants : variants}
       className={className}
     >
       {children}
@@ -60,8 +68,13 @@ export function FadeInStaggerItem({
   children: ReactNode;
   className?: string;
 }) {
+  const prefersReducedMotion = useReducedMotion();
   return (
-    <motion.div variants={variants} transition={{ duration: 0.45, ease: "easeOut" }} className={className}>
+    <motion.div
+      variants={prefersReducedMotion ? reducedVariants : variants}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+      className={className}
+    >
       {children}
     </motion.div>
   );
