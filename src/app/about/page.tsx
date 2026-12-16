@@ -5,6 +5,7 @@ import { PageHero } from "@/components/page-hero";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/motion-fade-in";
+import { FleetShowcase } from "@/components/fleet-showcase";
 import { iconMap } from "@/lib/icon-map";
 import { aboutValues, siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/seo";
@@ -74,6 +75,17 @@ export default function AboutPage() {
             );
           })}
         </FadeInStagger>
+
+        <FadeIn delay={0.1}>
+          <h2 className="mt-16 text-xl font-semibold">Our Fleet</h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            We run our own vehicles rather than brokering to third parties, so
+            we can match the right capacity to each job.
+          </p>
+        </FadeIn>
+        <div className="mt-6">
+          <FleetShowcase />
+        </div>
 
         <FadeIn
           delay={0.1}
