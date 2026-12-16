@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
   }
 
   const resend = new Resend(apiKey);
-  const fromAddress = "Katieno Website <onboarding@resend.dev>";
+  const fromAddress = `${siteConfig.name} <quotes@katieno-enterprises.com>`;
 
   const { error } = await resend.emails.send({
     from: fromAddress,
@@ -98,6 +98,7 @@ export async function POST(request: NextRequest) {
     const { error: acknowledgementError } = await resend.emails.send({
       from: fromAddress,
       to: email,
+      replyTo: siteConfig.email,
       subject: `We've received your quote request — ${siteConfig.name}`,
       text: [
         `Hi ${name},`,
