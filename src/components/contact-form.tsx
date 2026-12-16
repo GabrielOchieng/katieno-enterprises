@@ -150,7 +150,7 @@ export function ContactForm() {
               <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger
                   id="service"
-                  className="h-11 w-full text-base md:text-sm"
+                  className="h-11! w-full text-base md:text-sm"
                   aria-invalid={!!errors.service}
                   aria-describedby={errors.service ? "service-error" : undefined}
                 >
