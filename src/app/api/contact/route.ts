@@ -3,6 +3,10 @@ import { Resend } from "resend";
 import { contactFormSchema } from "@/lib/validations/contact";
 import { isRateLimited } from "@/lib/rate-limit";
 import { siteConfig } from "@/lib/site-config";
+import {
+  renderQuoteNotificationEmail,
+  renderQuoteAcknowledgementEmail,
+} from "@/lib/email-templates";
 
 function getClientIp(request: NextRequest): string {
   const forwardedFor = request.headers.get("x-forwarded-for");
@@ -61,27 +65,27 @@ export async function POST(request: NextRequest) {
   const resend = new Resend(apiKey);
   const fromAddress = `${siteConfig.name} <quotes@katieno-enterprises.com>`;
 
+  const notification = renderQuoteNotificationEmail({
+    name,
+    company,
+    email,
+    phone,
+    service,
+    pickupLocation,
+    destination,
+    cargoDescription,
+    estimatedWeight,
+    preferredDate,
+    additionalRequirements,
+  });
+
   const { error } = await resend.emails.send({
     from: fromAddress,
     to: toEmail,
     replyTo: email,
     subject: `New quote request from ${name} — ${service}`,
-    text: [
-      `Name: ${name}`,
-      company && `Company: ${company}`,
-      `Email: ${email}`,
-      `Phone: ${phone}`,
-      `Service: ${service}`,
-      `Pickup location: ${pickupLocation}`,
-      `Destination: ${destination}`,
-      estimatedWeight && `Estimated weight: ${estimatedWeight}`,
-      preferredDate && `Preferred date: ${preferredDate}`,
-      "",
-      `Cargo description: ${cargoDescription}`,
-      additionalRequirements && `\nAdditional requirements: ${additionalRequirements}`,
-    ]
-      .filter(Boolean)
-      .join("\n"),
+    html: notification.html,
+    text: notification.text,
   });
 
   if (error) {
@@ -95,25 +99,27 @@ export async function POST(request: NextRequest) {
   // Best-effort acknowledgement to the customer — never fail the request
   // over this, since the business has already received the enquiry above.
   try {
+    const acknowledgement = renderQuoteAcknowledgementEmail({
+      name,
+      company,
+      email,
+      phone,
+      service,
+      pickupLocation,
+      destination,
+      cargoDescription,
+      estimatedWeight,
+      preferredDate,
+      additionalRequirements,
+    });
+
     const { error: acknowledgementError } = await resend.emails.send({
       from: fromAddress,
       to: email,
       replyTo: siteConfig.email,
       subject: `We've received your quote request — ${siteConfig.name}`,
-      text: [
-        `Hi ${name},`,
-        "",
-        `Thanks for reaching out to ${siteConfig.name}. We've received your request for ${service} and will get back to you shortly with a quote.`,
-        "",
-        "Summary of your request:",
-        `- Pickup: ${pickupLocation}`,
-        `- Destination: ${destination}`,
-        `- Cargo: ${cargoDescription}`,
-        "",
-        `If anything changes in the meantime, reply to this email or reach us at ${siteConfig.phone}.`,
-        "",
-        siteConfig.name,
-      ].join("\n"),
+      html: acknowledgement.html,
+      text: acknowledgement.text,
     });
     if (acknowledgementError) {
       console.error(
