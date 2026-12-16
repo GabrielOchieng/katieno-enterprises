@@ -4,6 +4,8 @@ export const siteConfig = {
   description:
     "Katieno Enterprises moves freight across East Africa — long-haul trucking, last-mile delivery, warehousing, and heavy equipment transport, planned and run by a team you can talk to directly.",
   phone: "+254 725 376 635",
+  // Digits only (with country code, no "+"), for wa.me links.
+  whatsapp: "254725376635",
   email: "info@katieno.co.ke",
   address: "Industrial Area, Nairobi, Kenya",
   // Placeholder until a production domain is registered — update before launch.

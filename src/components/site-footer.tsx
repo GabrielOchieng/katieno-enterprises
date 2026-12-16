@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { navLinks, siteConfig } from "@/lib/site-config";
 
 // Static (not Date.now()) so this page can be fully prerendered; bump yearly.
@@ -41,11 +42,26 @@ export function SiteFooter() {
             </li>
             <li className="flex items-center gap-2">
               <Phone className="size-4 shrink-0 text-slate-900" aria-hidden="true" />
-              {siteConfig.phone}
+              <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="hover:text-slate-900">
+                {siteConfig.phone}
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
+              <WhatsAppIcon className="size-4 shrink-0 text-slate-900" />
+              <a
+                href={`https://wa.me/${siteConfig.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-slate-900"
+              >
+                WhatsApp
+              </a>
             </li>
             <li className="flex items-center gap-2">
               <Mail className="size-4 shrink-0 text-slate-900" aria-hidden="true" />
-              {siteConfig.email}
+              <a href={`mailto:${siteConfig.email}`} className="hover:text-slate-900">
+                {siteConfig.email}
+              </a>
             </li>
           </ul>
         </div>
