@@ -24,16 +24,18 @@ function wrapEmail(bodyHtml: string): string {
           <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff; border-radius:8px; overflow:hidden; max-width:600px; width:100%;">
             <tr>
               <td style="background:linear-gradient(135deg, #f59e0b, #ea580c); padding:20px 24px;">
-                <table role="presentation" cellpadding="0" cellspacing="0">
-                  <tr>
-                    <td style="padding-right:12px;">
-                      <img src="${siteConfig.url}/logo-mark.png" width="36" height="36" alt="${escapeHtml(siteConfig.name)}" style="display:block; border-radius:6px;" />
-                    </td>
-                    <td>
-                      <span style="color:#ffffff; font-size:18px; font-weight:bold;">${escapeHtml(siteConfig.name)}</span>
-                    </td>
-                  </tr>
-                </table>
+                <a href="${siteConfig.url}" style="text-decoration:none;">
+                  <table role="presentation" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td style="padding-right:12px;">
+                        <img src="${siteConfig.url}/logo-mark.png" width="36" height="36" alt="${escapeHtml(siteConfig.name)}" style="display:block; border-radius:6px;" />
+                      </td>
+                      <td>
+                        <span style="color:#ffffff; font-size:18px; font-weight:bold;">${escapeHtml(siteConfig.name)}</span>
+                      </td>
+                    </tr>
+                  </table>
+                </a>
               </td>
             </tr>
             <tr>
@@ -44,7 +46,7 @@ function wrapEmail(bodyHtml: string): string {
             <tr>
               <td style="padding:16px 24px; background-color:#f4f4f5; border-top:1px solid #e4e4e7;">
                 <p style="margin:0; font-size:12px; color:#71717a;">
-                  ${escapeHtml(siteConfig.name)} · ${escapeHtml(siteConfig.address)} · ${escapeHtml(siteConfig.phone)}
+                  ${escapeHtml(siteConfig.name)} · ${escapeHtml(siteConfig.address)} · ${telLink(siteConfig.phone)}
                 </p>
               </td>
             </tr>
@@ -54,6 +56,21 @@ function wrapEmail(bodyHtml: string): string {
     </table>
   </body>
 </html>`;
+}
+
+function telLink(phone: string): string {
+  const href = `tel:${phone.replace(/[^+\d]/g, "")}`;
+  return `<a href="${href}" style="color:inherit; text-decoration:none; white-space:nowrap;">${escapeHtml(phone)}</a>`;
+}
+
+function ctaButton(label: string, href: string): string {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:20px;">
+    <tr>
+      <td style="border-radius:6px; background:linear-gradient(135deg, #f59e0b, #ea580c);">
+        <a href="${href}" style="display:inline-block; padding:10px 20px; font-size:14px; font-weight:bold; color:#ffffff; text-decoration:none;">${escapeHtml(label)}</a>
+      </td>
+    </tr>
+  </table>`;
 }
 
 function detailRow(label: string, value: string | undefined | null): string {
@@ -152,8 +169,9 @@ export function renderQuoteAcknowledgementEmail(data: QuoteRequest): {
       ].join(""),
     )}
     <p style="margin:20px 0 0; font-size:14px; color:#27272a; line-height:1.5;">
-      If anything changes in the meantime, reply to this email or reach us at ${escapeHtml(siteConfig.phone)}.
+      If anything changes in the meantime, reply to this email or reach us at ${telLink(siteConfig.phone)}.
     </p>
+    ${ctaButton("Visit Our Website", siteConfig.url)}
   `);
 
   const text = [
@@ -169,6 +187,7 @@ export function renderQuoteAcknowledgementEmail(data: QuoteRequest): {
     `If anything changes in the meantime, reply to this email or reach us at ${siteConfig.phone}.`,
     "",
     siteConfig.name,
+    siteConfig.url,
   ].join("\n");
 
   return { html, text };
