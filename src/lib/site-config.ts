@@ -168,31 +168,41 @@ export const valueProps = [
 
 // Vehicle categories our fleet covers, matched to the services they
 // support. Deliberately no fleet size, brands, or models — we don't publish
-// those specifics.
+// those specifics. Images are illustrative stock-style photography, not
+// photos of our actual vehicles — swap for real fleet photography when
+// available.
 export const fleetCategories = [
   {
     icon: "Trailer",
     title: "Articulated Trucks & Trailers",
     description:
       "Full and part truckload capacity for long-haul freight between cities and across borders.",
+    image: "/images/fleet/articulated-truck.jpg",
+    imageAlt: "Articulated truck and trailer driving on a highway",
   },
   {
     icon: "PackageCheck",
     title: "Delivery Vans & Light Trucks",
     description:
       "Sized for smaller, time-sensitive loads on last-mile and urban delivery routes.",
+    image: "/images/fleet/delivery-van.jpg",
+    imageAlt: "Delivery van parked on an urban street",
   },
   {
     icon: "Container",
     title: "Flatbed & Low-Bed Trailers",
     description:
       "Specialized capacity for oversized construction, agricultural, and industrial equipment.",
+    image: "/images/fleet/flatbed-trailer.jpg",
+    imageAlt: "Flatbed low-bed trailer transporting an excavator",
   },
   {
     icon: "Warehouse",
     title: "Distribution & Handling Support",
     description:
       "Pick-and-pack and loading support tied directly into our warehousing and distribution jobs.",
+    image: "/images/fleet/warehouse-distribution.jpg",
+    imageAlt: "Warehouse interior with a forklift moving palletized goods",
   },
 ] as const;
 
