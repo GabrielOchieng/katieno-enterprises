@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { contactFormSchema } from "@/lib/validations/contact";
 import { isRateLimited } from "@/lib/rate-limit";
+import { siteConfig } from "@/lib/site-config";
 
 function getClientIp(request: NextRequest): string {
   const forwardedFor = request.headers.get("x-forwarded-for");
@@ -32,8 +33,19 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const { name, company, email, phone, cargoType, route, message } =
-    parsed.data;
+  const {
+    name,
+    company,
+    email,
+    phone,
+    service,
+    pickupLocation,
+    destination,
+    cargoDescription,
+    estimatedWeight,
+    preferredDate,
+    additionalRequirements,
+  } = parsed.data;
 
   const apiKey = process.env.RESEND_API_KEY;
   const toEmail = process.env.CONTACT_TO_EMAIL;
@@ -47,21 +59,26 @@ export async function POST(request: NextRequest) {
   }
 
   const resend = new Resend(apiKey);
+  const fromAddress = "Katieno Website <onboarding@resend.dev>";
 
   const { error } = await resend.emails.send({
-    from: "Katieno Website <onboarding@resend.dev>",
+    from: fromAddress,
     to: toEmail,
     replyTo: email,
-    subject: `New quote request from ${name}`,
+    subject: `New quote request from ${name} — ${service}`,
     text: [
       `Name: ${name}`,
       company && `Company: ${company}`,
       `Email: ${email}`,
-      phone && `Phone: ${phone}`,
-      cargoType && `Cargo type: ${cargoType}`,
-      route && `Route: ${route}`,
+      `Phone: ${phone}`,
+      `Service: ${service}`,
+      `Pickup location: ${pickupLocation}`,
+      `Destination: ${destination}`,
+      estimatedWeight && `Estimated weight: ${estimatedWeight}`,
+      preferredDate && `Preferred date: ${preferredDate}`,
       "",
-      message,
+      `Cargo description: ${cargoDescription}`,
+      additionalRequirements && `\nAdditional requirements: ${additionalRequirements}`,
     ]
       .filter(Boolean)
       .join("\n"),
@@ -72,6 +89,41 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       { error: "Failed to send message" },
       { status: 502 },
+    );
+  }
+
+  // Best-effort acknowledgement to the customer — never fail the request
+  // over this, since the business has already received the enquiry above.
+  try {
+    const { error: acknowledgementError } = await resend.emails.send({
+      from: fromAddress,
+      to: email,
+      subject: `We've received your quote request — ${siteConfig.name}`,
+      text: [
+        `Hi ${name},`,
+        "",
+        `Thanks for reaching out to ${siteConfig.name}. We've received your request for ${service} and will get back to you shortly with a quote.`,
+        "",
+        "Summary of your request:",
+        `- Pickup: ${pickupLocation}`,
+        `- Destination: ${destination}`,
+        `- Cargo: ${cargoDescription}`,
+        "",
+        `If anything changes in the meantime, reply to this email or reach us at ${siteConfig.phone}.`,
+        "",
+        siteConfig.name,
+      ].join("\n"),
+    });
+    if (acknowledgementError) {
+      console.error(
+        "Contact form: acknowledgement email failed to send",
+        acknowledgementError,
+      );
+    }
+  } catch (acknowledgementError) {
+    console.error(
+      "Contact form: acknowledgement email threw",
+      acknowledgementError,
     );
   }
 

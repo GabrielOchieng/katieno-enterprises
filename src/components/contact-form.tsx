@@ -1,12 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { services } from "@/lib/site-config";
 import {
   contactFormSchema,
   type ContactFormValues,
@@ -21,6 +29,7 @@ export function ContactForm() {
     register,
     handleSubmit,
     reset,
+    control,
     formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -29,9 +38,13 @@ export function ContactForm() {
       company: "",
       email: "",
       phone: "",
-      cargoType: "",
-      route: "",
-      message: "",
+      service: "",
+      pickupLocation: "",
+      destination: "",
+      cargoDescription: "",
+      estimatedWeight: "",
+      preferredDate: "",
+      additionalRequirements: "",
       website: "",
     },
   });
@@ -59,7 +72,7 @@ export function ContactForm() {
 
   if (submitState === "success") {
     return (
-      <p className="rounded-md border bg-muted/30 p-4 text-sm">
+      <p role="status" className="rounded-md border bg-muted/30 p-4 text-sm">
         Thanks &mdash; your request has been sent. We&apos;ll get back to you
         shortly.
       </p>
@@ -82,9 +95,16 @@ export function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="name">Name *</Label>
-          <Input id="name" {...register("name")} />
+          <Input
+            id="name"
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? "name-error" : undefined}
+            {...register("name")}
+          />
           {errors.name && (
-            <p className="text-sm text-destructive">{errors.name.message}</p>
+            <p id="name-error" role="alert" className="text-sm text-destructive">
+              {errors.name.message}
+            </p>
           )}
         </div>
         <div className="space-y-1.5">
@@ -93,35 +113,127 @@ export function ContactForm() {
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="email">Email *</Label>
-          <Input id="email" type="email" {...register("email")} />
+          <Input
+            id="email"
+            type="email"
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "email-error" : undefined}
+            {...register("email")}
+          />
           {errors.email && (
-            <p className="text-sm text-destructive">{errors.email.message}</p>
+            <p id="email-error" role="alert" className="text-sm text-destructive">
+              {errors.email.message}
+            </p>
           )}
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="phone">Phone</Label>
-          <Input id="phone" type="tel" {...register("phone")} />
+          <Label htmlFor="phone">Phone *</Label>
+          <Input
+            id="phone"
+            type="tel"
+            aria-invalid={!!errors.phone}
+            aria-describedby={errors.phone ? "phone-error" : undefined}
+            {...register("phone")}
+          />
+          {errors.phone && (
+            <p id="phone-error" role="alert" className="text-sm text-destructive">
+              {errors.phone.message}
+            </p>
+          )}
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="cargoType">Cargo Type</Label>
-          <Input id="cargoType" {...register("cargoType")} />
+          <Label htmlFor="service">Service Required *</Label>
+          <Controller
+            control={control}
+            name="service"
+            render={({ field }) => (
+              <Select value={field.value} onValueChange={field.onChange}>
+                <SelectTrigger
+                  id="service"
+                  className="w-full"
+                  aria-invalid={!!errors.service}
+                  aria-describedby={errors.service ? "service-error" : undefined}
+                >
+                  <SelectValue placeholder="Select a service" />
+                </SelectTrigger>
+                <SelectContent>
+                  {services.map((service) => (
+                    <SelectItem key={service.slug} value={service.title}>
+                      {service.title}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          />
+          {errors.service && (
+            <p id="service-error" role="alert" className="text-sm text-destructive">
+              {errors.service.message}
+            </p>
+          )}
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="route">Route (pickup &rarr; destination)</Label>
-          <Input id="route" {...register("route")} />
+          <Label htmlFor="estimatedWeight">Estimated Cargo Weight</Label>
+          <Input id="estimatedWeight" placeholder="e.g. 2 tonnes" {...register("estimatedWeight")} />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="pickupLocation">Pickup Location *</Label>
+          <Input
+            id="pickupLocation"
+            aria-invalid={!!errors.pickupLocation}
+            aria-describedby={errors.pickupLocation ? "pickupLocation-error" : undefined}
+            {...register("pickupLocation")}
+          />
+          {errors.pickupLocation && (
+            <p id="pickupLocation-error" role="alert" className="text-sm text-destructive">
+              {errors.pickupLocation.message}
+            </p>
+          )}
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="destination">Delivery Destination *</Label>
+          <Input
+            id="destination"
+            aria-invalid={!!errors.destination}
+            aria-describedby={errors.destination ? "destination-error" : undefined}
+            {...register("destination")}
+          />
+          {errors.destination && (
+            <p id="destination-error" role="alert" className="text-sm text-destructive">
+              {errors.destination.message}
+            </p>
+          )}
+        </div>
+        <div className="space-y-1.5 sm:col-span-2">
+          <Label htmlFor="preferredDate">Preferred Shipment Date</Label>
+          <Input id="preferredDate" type="date" {...register("preferredDate")} />
         </div>
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="message">Details *</Label>
-        <Textarea id="message" rows={5} {...register("message")} />
-        {errors.message && (
-          <p className="text-sm text-destructive">{errors.message.message}</p>
+        <Label htmlFor="cargoDescription">Cargo Description *</Label>
+        <Textarea
+          id="cargoDescription"
+          rows={3}
+          placeholder="What are you shipping?"
+          aria-invalid={!!errors.cargoDescription}
+          aria-describedby={errors.cargoDescription ? "cargoDescription-error" : undefined}
+          {...register("cargoDescription")}
+        />
+        {errors.cargoDescription && (
+          <p id="cargoDescription-error" role="alert" className="text-sm text-destructive">
+            {errors.cargoDescription.message}
+          </p>
         )}
       </div>
 
+      <div className="space-y-1.5">
+        <Label htmlFor="additionalRequirements">Additional Requirements</Label>
+        <Textarea id="additionalRequirements" rows={3} {...register("additionalRequirements")} />
+      </div>
+
       {submitState === "error" && (
-        <p className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-destructive">
           Something went wrong sending your request. Please try again or
           reach us directly.
         </p>
