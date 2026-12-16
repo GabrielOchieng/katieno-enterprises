@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Katieno Enterprises
 
-## Getting Started
+Marketing and lead-generation site for **Katieno Enterprises**, a freight and
+haulage company based in Nairobi, Kenya, operating across East Africa (Kenya,
+Uganda, Tanzania, Rwanda, Burundi, South Sudan, and DR Congo).
 
-First, run the development server:
+## Aim
+
+This is a Phase 1 marketing site, not a customer or operations platform. Its
+job is to:
+
+- Explain what Katieno Enterprises does — long-haul trucking, last-mile
+  delivery, warehousing & distribution, and heavy equipment transport.
+- Show where the company operates (countries served and Kenyan regional
+  hubs).
+- Convert visitors into leads through a "Request a Quote" contact form that
+  emails the enquiry to the business, rather than storing it in a database.
+
+There are no accounts, bookings, tracking, or payments in this phase — those
+would be separate, later initiatives.
+
+## Tech stack
+
+- **Next.js 16** (App Router, Turbopack) + **React 19** + **TypeScript**
+  (strict mode)
+- **Tailwind CSS v4**, with shadcn/ui-style components built on
+  **@base-ui/react** primitives (Dialog, Accordion, etc.)
+- **react-hook-form** + **zod** for the contact form
+- **Resend** to deliver contact-form submissions by email
+- **Vitest** + **Testing Library** for tests
+- **framer-motion** for scroll-reveal animation
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and fill in:
 
-## Learn More
+| Variable           | Purpose                                                        |
+| ------------------ | ---------------------------------------------------------------- |
+| `RESEND_API_KEY`   | API key from [resend.com](https://resend.com/api-keys), used to send contact-form emails |
+| `CONTACT_TO_EMAIL`  | The inbox that should receive quote-request submissions          |
 
-To learn more about Next.js, take a look at the following resources:
+Without these set, the contact form's API route (`src/app/api/contact`) will
+fail to send mail — the rest of the site works fine without them.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/              Routes (App Router): home, about, services,
+                     service-areas, contact, and the contact API route
+  components/        Shared UI (header, footer, forms, motion wrappers)
+  components/ui/     shadcn/ui-style primitives (button, accordion, etc.)
+  lib/               Site content/config (src/lib/site-config.ts) and
+                     form validation schemas
+```
 
-## Deploy on Vercel
+Most of the site's copy — services, service areas, countries served, FAQs,
+contact details — lives in `src/lib/site-config.ts` rather than scattered
+across pages, so content updates don't require touching component code.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev      # start the dev server (Turbopack)
+npm run build    # production build
+npm run start    # run the production build
+npm run lint     # eslint
+npm run test     # run tests once
+npm run test:watch
+```
+
+## Deployment
+
+Deployed on [Vercel](https://vercel.com) from the `main` branch. Set
+`RESEND_API_KEY` and `CONTACT_TO_EMAIL` as project environment variables
+before deploying so the contact form works in production.
