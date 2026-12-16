@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { CoverageMap } from "@/components/coverage-map";
 import { PageHero } from "@/components/page-hero";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/motion-fade-in";
 import { countriesServed, serviceAreas } from "@/lib/site-config";
@@ -23,7 +24,11 @@ export default function ServiceAreasPage() {
       />
       <div className="mx-auto max-w-6xl px-4 py-16">
         <FadeIn>
-          <h2 className="text-xl font-semibold">Countries We Serve</h2>
+          <CoverageMap />
+        </FadeIn>
+
+        <FadeIn delay={0.1}>
+          <h2 className="mt-12 text-xl font-semibold">Countries We Serve</h2>
         </FadeIn>
         <FadeInStagger className="mt-4 flex flex-wrap gap-3">
           {countriesServed.map((country) => (
@@ -35,7 +40,7 @@ export default function ServiceAreasPage() {
           ))}
         </FadeInStagger>
 
-        <FadeIn delay={0.1}>
+        <FadeIn delay={0.2}>
           <h2 className="mt-12 text-xl font-semibold">Kenyan Hubs</h2>
         </FadeIn>
         <FadeInStagger className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
