@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,6 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { services } from "@/lib/site-config";
 import {
   contactFormSchema,
+  OTHER_SERVICE_VALUE,
   type ContactFormValues,
 } from "@/lib/validations/contact";
 
@@ -39,6 +40,7 @@ export function ContactForm() {
       email: "",
       phone: "",
       service: "",
+      otherServiceDetail: "",
       pickupLocation: "",
       destination: "",
       cargoDescription: "",
@@ -49,13 +51,24 @@ export function ContactForm() {
     },
   });
 
+  const selectedService = useWatch({ control, name: "service" });
+
   async function onSubmit(values: ContactFormValues) {
     setSubmitState("submitting");
     try {
+      const { otherServiceDetail, ...rest } = values;
+      const payload = {
+        ...rest,
+        service:
+          values.service === OTHER_SERVICE_VALUE
+            ? `Other: ${otherServiceDetail}`
+            : values.service,
+      };
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) {
@@ -162,6 +175,9 @@ export function ContactForm() {
                       {service.title}
                     </SelectItem>
                   ))}
+                  <SelectItem value={OTHER_SERVICE_VALUE}>
+                    Other / not listed
+                  </SelectItem>
                 </SelectContent>
               </Select>
             )}
@@ -170,6 +186,31 @@ export function ContactForm() {
             <p id="service-error" role="alert" className="text-sm text-destructive">
               {errors.service.message}
             </p>
+          )}
+          {selectedService === OTHER_SERVICE_VALUE && (
+            <div className="space-y-1.5 pt-1.5">
+              <Label htmlFor="otherServiceDetail">
+                Tell us what you need *
+              </Label>
+              <Input
+                id="otherServiceDetail"
+                placeholder="e.g. temperature-controlled transport"
+                aria-invalid={!!errors.otherServiceDetail}
+                aria-describedby={
+                  errors.otherServiceDetail ? "otherServiceDetail-error" : undefined
+                }
+                {...register("otherServiceDetail")}
+              />
+              {errors.otherServiceDetail && (
+                <p
+                  id="otherServiceDetail-error"
+                  role="alert"
+                  className="text-sm text-destructive"
+                >
+                  {errors.otherServiceDetail.message}
+                </p>
+              )}
+            </div>
           )}
         </div>
         <div className="space-y-1.5">
@@ -239,7 +280,7 @@ export function ContactForm() {
         </p>
       )}
 
-      <Button type="submit" disabled={submitState === "submitting"}>
+      <Button type="submit" className="h-12 w-full text-base" disabled={submitState === "submitting"}>
         {submitState === "submitting" ? "Sending..." : "Request a Quote"}
       </Button>
     </form>
