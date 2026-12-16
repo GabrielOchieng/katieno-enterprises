@@ -227,11 +227,11 @@ export default function HomePage() {
               Countries We Serve
             </p>
           </FadeIn>
-          <FadeInStagger className="mt-4 flex flex-wrap justify-center gap-3">
+          <FadeInStagger className="mx-auto mt-4 flex max-w-2xl flex-wrap justify-center gap-3">
             {countriesServed.map((country) => (
-              <FadeInStaggerItem key={country}>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2 text-base font-medium text-slate-900">
-                  <Globe className="size-4" aria-hidden="true" />
+              <FadeInStaggerItem key={country} className="w-[46%] sm:w-36">
+                <span className="flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2 text-base font-medium text-slate-900">
+                  <Globe className="size-4 shrink-0" aria-hidden="true" />
                   {country}
                 </span>
               </FadeInStaggerItem>
@@ -243,11 +243,11 @@ export default function HomePage() {
               Kenyan Hubs
             </p>
           </FadeIn>
-          <FadeInStagger className="mt-4 flex flex-wrap justify-center gap-3">
+          <FadeInStagger className="mx-auto mt-4 flex max-w-2xl flex-wrap justify-center gap-3">
             {serviceAreas.map((area) => (
-              <FadeInStaggerItem key={area}>
-                <span className="inline-flex items-center gap-1.5 rounded-full border bg-background px-4 py-2 text-base text-muted-foreground transition-colors hover:border-amber-400 hover:text-amber-600">
-                  <MapPin className="size-4 text-amber-500" aria-hidden="true" />
+              <FadeInStaggerItem key={area} className="w-[46%] sm:w-36">
+                <span className="flex w-full items-center justify-center gap-1.5 rounded-full border bg-background px-4 py-2 text-base text-muted-foreground transition-colors hover:border-amber-400 hover:text-amber-600">
+                  <MapPin className="size-4 shrink-0 text-amber-500" aria-hidden="true" />
                   {area}
                 </span>
               </FadeInStaggerItem>
