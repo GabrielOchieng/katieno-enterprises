@@ -10,9 +10,10 @@ This is a Phase 1 marketing site, not a customer or operations platform. Its
 job is to:
 
 - Explain what Katieno Enterprises does — long-haul trucking, last-mile
-  delivery, warehousing & distribution, and heavy equipment transport.
-- Show where the company operates (countries served and Kenyan regional
-  hubs).
+  delivery, warehousing & distribution, and heavy equipment transport — with
+  a dedicated detail page per service.
+- Show where the company operates: an interactive map of the seven East
+  African countries served, plus Kenyan regional hubs.
 - Convert visitors into leads through a "Request a Quote" contact form that
   emails the enquiry to the business, rather than storing it in a database.
 
@@ -27,8 +28,10 @@ would be separate, later initiatives.
   **@base-ui/react** primitives (Dialog, Accordion, etc.)
 - **react-hook-form** + **zod** for the contact form
 - **Resend** to deliver contact-form submissions by email
+- **react-simple-maps** + **world-atlas** for the interactive coverage map
 - **Vitest** + **Testing Library** for tests
-- **framer-motion** for scroll-reveal animation
+- **framer-motion** for scroll-reveal animation (respects
+  `prefers-reduced-motion`)
 
 ## Getting started
 
@@ -55,12 +58,17 @@ fail to send mail — the rest of the site works fine without them.
 
 ```
 src/
-  app/              Routes (App Router): home, about, services,
-                     service-areas, contact, and the contact API route
-  components/        Shared UI (header, footer, forms, motion wrappers)
-  components/ui/     shadcn/ui-style primitives (button, accordion, etc.)
-  lib/               Site content/config (src/lib/site-config.ts) and
-                     form validation schemas
+  app/                     Routes (App Router): home, about, services
+                           (with a dynamic [slug] detail page per service),
+                           service-areas, contact, the contact API route,
+                           and sitemap.ts/robots.ts
+  components/              Shared UI (header, footer, forms, motion
+                           wrappers, coverage map, fleet showcase)
+  components/ui/           shadcn/ui-style primitives (button, accordion,
+                           etc.)
+  lib/                     Site content/config (src/lib/site-config.ts),
+                           per-page SEO metadata (src/lib/seo.ts), and form
+                           validation schemas
 ```
 
 Most of the site's copy — services, service areas, countries served, FAQs,
