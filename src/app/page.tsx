@@ -71,20 +71,20 @@ const faqJsonLd = {
 export default function HomePage() {
   return (
     <div>
-      <section className="relative min-h-[640px] overflow-hidden bg-slate-900 text-white">
+      <section className="relative min-h-[480px] overflow-hidden bg-slate-900 text-white md:min-h-[640px]">
         <Image
           src="/images/hero-highway-truck.jpg"
           alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[42%_65%] md:object-[center_65%]"
+          className="object-cover object-[60%_65%] md:object-[center_65%]"
         />
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 from-0% via-black/45 via-45% to-black/5 to-100%"
           aria-hidden="true"
         />
-        <div className="relative mx-auto flex min-h-[640px] max-w-6xl flex-col items-center justify-center px-4 py-24 text-center">
+        <div className="relative mx-auto flex min-h-[480px] max-w-6xl flex-col items-center justify-center px-4 py-16 text-center md:min-h-[640px] md:py-24">
           <FadeIn>
             <span className="rounded-full bg-amber-400 px-4 py-1 text-sm font-bold text-slate-900 shadow-lg shadow-amber-500/40">
               Freight &amp; Haulage, Done Right
