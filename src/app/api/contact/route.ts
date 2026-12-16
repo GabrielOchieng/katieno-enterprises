@@ -98,6 +98,7 @@ export async function POST(request: NextRequest) {
     const { error: acknowledgementError } = await resend.emails.send({
       from: fromAddress,
       to: email,
+      replyTo: siteConfig.email,
       subject: `We've received your quote request — ${siteConfig.name}`,
       text: [
         `Hi ${name},`,
