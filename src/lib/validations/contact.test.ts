@@ -6,10 +6,24 @@ const validPayload = {
   company: "Acme Ltd",
   email: "jane@acme.com",
   phone: "+254700000000",
-  cargoType: "Palletized goods",
-  route: "Nairobi -> Mombasa",
-  message: "Need a quote for 10 pallets, weekly.",
+  service: "Long-Haul Trucking",
+  pickupLocation: "Nairobi",
+  destination: "Mombasa",
+  cargoDescription: "Palletized goods, 10 pallets, weekly.",
+  estimatedWeight: "2 tonnes",
+  preferredDate: "2026-01-15",
+  additionalRequirements: "Needs a tail lift for loading.",
   website: "",
+};
+
+const requiredOnlyPayload = {
+  name: "Jane Doe",
+  email: "jane@acme.com",
+  phone: "+254700000000",
+  service: "Long-Haul Trucking",
+  pickupLocation: "Nairobi",
+  destination: "Mombasa",
+  cargoDescription: "10 pallets of packaged goods.",
 };
 
 describe("contactFormSchema", () => {
@@ -19,11 +33,7 @@ describe("contactFormSchema", () => {
   });
 
   it("accepts a submission with only required fields", () => {
-    const result = contactFormSchema.safeParse({
-      name: "Jane Doe",
-      email: "jane@acme.com",
-      message: "Need a quote for 10 pallets.",
-    });
+    const result = contactFormSchema.safeParse(requiredOnlyPayload);
     expect(result.success).toBe(true);
   });
 
@@ -40,17 +50,45 @@ describe("contactFormSchema", () => {
     expect(result.success).toBe(false);
   });
 
-  it("rejects a missing message", () => {
+  it("rejects a missing phone number", () => {
     const rest: Partial<typeof validPayload> = { ...validPayload };
-    delete rest.message;
+    delete rest.phone;
     const result = contactFormSchema.safeParse(rest);
     expect(result.success).toBe(false);
   });
 
-  it("rejects a message that is too short", () => {
+  it("rejects a missing service", () => {
+    const rest: Partial<typeof validPayload> = { ...validPayload };
+    delete rest.service;
+    const result = contactFormSchema.safeParse(rest);
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects a missing pickup location or destination", () => {
+    const missingPickup: Partial<typeof validPayload> = { ...validPayload };
+    delete missingPickup.pickupLocation;
+    expect(contactFormSchema.safeParse(missingPickup).success).toBe(false);
+
+    const missingDestination: Partial<typeof validPayload> = {
+      ...validPayload,
+    };
+    delete missingDestination.destination;
+    expect(contactFormSchema.safeParse(missingDestination).success).toBe(
+      false,
+    );
+  });
+
+  it("rejects a missing cargo description", () => {
+    const rest: Partial<typeof validPayload> = { ...validPayload };
+    delete rest.cargoDescription;
+    const result = contactFormSchema.safeParse(rest);
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects a cargo description that is too short", () => {
     const result = contactFormSchema.safeParse({
       ...validPayload,
-      message: "short",
+      cargoDescription: "hi",
     });
     expect(result.success).toBe(false);
   });

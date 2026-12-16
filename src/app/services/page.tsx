@@ -7,11 +7,15 @@ import { PageHero } from "@/components/page-hero";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/motion-fade-in";
 import { iconMap } from "@/lib/icon-map";
 import { services } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
-};
+  description:
+    "Long-haul trucking, last-mile delivery, warehousing & distribution, and heavy equipment transport — freight and haulage services from Katieno Enterprises' own fleet across East Africa.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
@@ -43,6 +47,12 @@ export default function ServicesPage() {
                         </li>
                       ))}
                     </ul>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="mt-4 inline-block text-sm font-medium text-amber-600 underline underline-offset-2 hover:text-amber-700"
+                    >
+                      Learn more
+                    </Link>
                   </CardContent>
                 </Card>
               </FadeInStaggerItem>

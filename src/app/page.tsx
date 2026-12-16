@@ -141,8 +141,13 @@ export default function HomePage() {
         </FadeInStagger>
       </section>
 
-      <section className="border-b py-12">
-        <FadeInStagger className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="border-b py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <FadeIn>
+            <h2 className="text-3xl font-semibold">Why Choose Katieno</h2>
+          </FadeIn>
+        </div>
+        <FadeInStagger className="mx-auto mt-8 grid max-w-6xl gap-8 px-4 sm:grid-cols-2 lg:grid-cols-4">
           {valueProps.map((prop) => {
             const Icon = iconMap[prop.icon];
             return (
@@ -172,19 +177,21 @@ export default function HomePage() {
               const Icon = iconMap[service.icon];
               return (
                 <FadeInStaggerItem key={service.slug}>
-                  <Card className="h-full border-t-4 border-t-amber-500 transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-500/15">
-                    <CardHeader>
-                      <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-orange-500">
-                        <Icon className="size-5 text-white" aria-hidden="true" />
-                      </div>
-                      <CardTitle className="text-lg">{service.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-base text-muted-foreground">
-                        {service.summary}
-                      </p>
-                    </CardContent>
-                  </Card>
+                  <Link href={`/services/${service.slug}`} className="block h-full">
+                    <Card className="h-full border-t-4 border-t-amber-500 transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-500/15">
+                      <CardHeader>
+                        <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-orange-500">
+                          <Icon className="size-5 text-white" aria-hidden="true" />
+                        </div>
+                        <CardTitle className="text-lg">{service.title}</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-base text-muted-foreground">
+                          {service.summary}
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </Link>
                 </FadeInStaggerItem>
               );
             })}

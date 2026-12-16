@@ -25,7 +25,11 @@ function makeRequest(body: unknown, ip = "1.2.3.4") {
 const validBody = {
   name: "Jane Doe",
   email: "jane@acme.com",
-  message: "Need a quote for 10 pallets, weekly.",
+  phone: "+254700000000",
+  service: "Long-Haul Trucking",
+  pickupLocation: "Nairobi",
+  destination: "Mombasa",
+  cargoDescription: "10 pallets of packaged goods, weekly.",
   website: "",
 };
 
@@ -38,14 +42,30 @@ describe("POST /api/contact", () => {
     process.env.CONTACT_TO_EMAIL = "sales@katieno.co.ke";
   });
 
-  it("sends an email and returns ok for a valid submission", async () => {
+  it("sends a business email and a customer acknowledgement, and returns ok", async () => {
     const POST = await importRoute();
     const response = await POST(makeRequest(validBody, "10.0.0.1"));
 
     expect(response.status).toBe(200);
-    expect(sendMock).toHaveBeenCalledTimes(1);
+    expect(sendMock).toHaveBeenCalledTimes(2);
+    expect(sendMock.mock.calls[0][0]).toMatchObject({
+      to: "sales@katieno.co.ke",
+      replyTo: "jane@acme.com",
+    });
+    expect(sendMock.mock.calls[1][0]).toMatchObject({ to: "jane@acme.com" });
     const body = await response.json();
     expect(body).toEqual({ ok: true });
+  });
+
+  it("still returns ok when only the acknowledgement email fails", async () => {
+    sendMock
+      .mockResolvedValueOnce({ data: { id: "email_123" }, error: null })
+      .mockResolvedValueOnce({ data: null, error: { message: "boom" } });
+    const POST = await importRoute();
+    const response = await POST(makeRequest(validBody, "10.0.0.7"));
+
+    expect(response.status).toBe(200);
+    expect(sendMock).toHaveBeenCalledTimes(2);
   });
 
   it("returns 400 for an invalid submission", async () => {

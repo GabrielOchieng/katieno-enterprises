@@ -1,8 +1,15 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/site-config";
+import { services, siteConfig } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/services", "/service-areas", "/about", "/contact"];
+  const routes = [
+    "",
+    "/services",
+    ...services.map((service) => `/services/${service.slug}`),
+    "/service-areas",
+    "/about",
+    "/contact",
+  ];
 
   return routes.map((route) => ({
     url: `${siteConfig.url}${route}`,
