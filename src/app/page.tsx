@@ -15,6 +15,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/motion-fade-in";
+import { FleetShowcase } from "@/components/fleet-showcase";
 import { iconMap } from "@/lib/icon-map";
 import {
   countriesServed,
@@ -97,8 +98,9 @@ export default function HomePage() {
           </FadeIn>
           <FadeIn delay={0.2}>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-200">
-              {siteConfig.name} moves your cargo safely and on schedule &mdash;
-              from long-haul trucking to last-mile delivery.
+              With our own fleet of commercial trucks and trailers,{" "}
+              {siteConfig.name} delivers freight, haulage, and distribution
+              solutions across Kenya and the wider East African region.
             </p>
           </FadeIn>
           <FadeIn delay={0.3}>
@@ -165,6 +167,21 @@ export default function HomePage() {
             );
           })}
         </FadeInStagger>
+      </section>
+
+      <section className="border-b py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <FadeIn>
+            <h2 className="text-3xl font-semibold">Our Fleet, Your Freight</h2>
+            <p className="mt-2 max-w-2xl text-muted-foreground">
+              We run our own vehicles rather than brokering to third parties,
+              so we can match the right capacity to each job.
+            </p>
+          </FadeIn>
+          <div className="mt-8">
+            <FleetShowcase />
+          </div>
+        </div>
       </section>
 
       <section className="bg-muted/30 py-16">

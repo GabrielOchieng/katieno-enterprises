@@ -83,7 +83,15 @@ export default async function ServiceDetailPage({
 
   return (
     <div>
-      <PageHero title={service.title} description={service.summary} />
+      <PageHero
+        title={service.title}
+        description={service.summary}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Services", href: "/services" },
+          { label: service.title },
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid gap-12 lg:grid-cols-3">
           <div className="lg:col-span-2">
