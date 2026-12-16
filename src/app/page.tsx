@@ -78,7 +78,7 @@ export default function HomePage() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_65%]"
+          className="object-cover object-[42%_65%] md:object-[center_65%]"
         />
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 from-0% via-black/45 via-45% to-black/5 to-100%"
