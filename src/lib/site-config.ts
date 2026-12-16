@@ -6,10 +6,9 @@ export const siteConfig = {
   phone: "+254 725 376 635",
   // Digits only (with country code, no "+"), for wa.me links.
   whatsapp: "254725376635",
-  email: "info@katieno.co.ke",
+  email: "castroopiyo@gmail.com",
   address: "Industrial Area, Nairobi, Kenya",
-  // Placeholder until a production domain is registered — update before launch.
-  url: "https://katieno.co.ke",
+  url: "https://katieno-enterprises.com",
 } as const;
 
 export const navLinks = [
