@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/motion-fade-in";
 import { iconMap } from "@/lib/icon-map";
 import { aboutValues, siteConfig } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
-};
+  description:
+    "Katieno Enterprises is a Nairobi-based freight and haulage company operating its own fleet across East Africa — Kenya, Uganda, Tanzania, Rwanda, Burundi, South Sudan, and DR Congo.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -21,10 +28,11 @@ export default function AboutPage() {
           <FadeIn className="space-y-4 text-muted-foreground">
             <p>
               {siteConfig.name} moves cargo across East Africa for businesses
-              that need their goods to arrive on time and intact. We work
-              directly with each customer to plan the route, timing, and
-              vehicle type their shipment actually needs &mdash; rather than
-              fitting every job into one fixed service.
+              that need their goods to arrive on time and intact. We operate
+              our own fleet, which means we plan the route, timing, and
+              vehicle type directly with each customer &mdash; rather than
+              fitting every job into one fixed service or relying on
+              third-party carriers.
             </p>
             <p>
               Whether it&apos;s a single pallet or a full truckload, our
@@ -66,6 +74,28 @@ export default function AboutPage() {
             );
           })}
         </FadeInStagger>
+
+        <FadeIn
+          delay={0.1}
+          className="mt-16 rounded-lg bg-gradient-to-r from-amber-500 to-orange-600 px-8 py-10 text-center text-slate-900"
+        >
+          <h2 className="text-xl font-semibold">
+            Want to work with a logistics partner that runs its own fleet?
+          </h2>
+          <p className="mt-2 text-slate-900/80">
+            Tell us about your cargo and we&apos;ll get back to you with a
+            straightforward quote.
+          </p>
+          <Link
+            href="/contact"
+            className={cn(
+              buttonVariants(),
+              "mt-6 bg-slate-900 font-semibold text-white shadow-lg shadow-slate-900/20 transition-transform hover:scale-105 hover:bg-slate-800",
+            )}
+          >
+            Request a Quote
+          </Link>
+        </FadeIn>
       </div>
     </div>
   );

@@ -6,10 +6,14 @@ import { PageHero } from "@/components/page-hero";
 import { FadeIn } from "@/components/motion-fade-in";
 import { Card, CardContent } from "@/components/ui/card";
 import { siteConfig } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
-};
+  description:
+    "Request a freight or haulage quote from Katieno Enterprises, or reach us by phone, WhatsApp, or email.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

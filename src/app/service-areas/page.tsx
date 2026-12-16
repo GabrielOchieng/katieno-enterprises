@@ -5,10 +5,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { PageHero } from "@/components/page-hero";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/motion-fade-in";
 import { countriesServed, serviceAreas } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Service Areas",
-};
+  description:
+    "Katieno Enterprises operates across seven East African countries — Kenya, Uganda, Tanzania, Rwanda, Burundi, South Sudan, and DR Congo — with regional hubs across Kenya.",
+  path: "/service-areas",
+});
 
 export default function ServiceAreasPage() {
   return (
