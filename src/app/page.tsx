@@ -260,6 +260,15 @@ export default function HomePage() {
               </FadeInStaggerItem>
             ))}
           </FadeInStagger>
+
+          <FadeIn delay={0.3}>
+            <Link
+              href="/service-areas"
+              className="mt-10 inline-block text-sm font-medium text-amber-600 underline underline-offset-2 hover:text-amber-700"
+            >
+              View our full coverage map &rarr;
+            </Link>
+          </FadeIn>
         </div>
       </section>
 
