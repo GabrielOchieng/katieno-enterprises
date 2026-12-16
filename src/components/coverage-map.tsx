@@ -35,15 +35,21 @@ const hubCoordinates: Record<(typeof serviceAreas)[number], [number, number]> = 
 export function CoverageMap() {
   return (
     <div className="overflow-hidden rounded-lg border bg-gradient-to-br from-amber-50 via-white to-white">
-      <ComposableMap
-        projection="geoMercator"
-        projectionConfig={{ center: [27, 1], scale: 580 }}
-        width={800}
-        height={620}
-        className="h-auto w-full"
-        role="img"
-        aria-label="Map of East Africa highlighting the seven countries Katieno Enterprises serves, with Nairobi headquarters and Kenyan regional hubs marked"
-      >
+      {/* Capping the map's own width (rather than the card's) keeps it from
+          scaling to its full ~1.3:1 aspect ratio at the card's full width —
+          on a laptop-width screen that made it well over 800px tall. Mobile
+          is unaffected since the viewport width is already far below this
+          cap. */}
+      <div className="mx-auto max-w-2xl">
+        <ComposableMap
+          projection="geoMercator"
+          projectionConfig={{ center: [27, 1], scale: 580 }}
+          width={800}
+          height={620}
+          className="h-auto w-full"
+          role="img"
+          aria-label="Map of East Africa highlighting the seven countries Katieno Enterprises serves, with Nairobi headquarters and Kenyan regional hubs marked"
+        >
         {/* react-simple-maps' GeographiesProps type omits TopoJSON Topology even
             though it's handled at runtime (see its own Topology-detection
             branch) — this cast works around that type gap. */}
@@ -88,7 +94,8 @@ export function CoverageMap() {
             </Marker>
           );
         })}
-      </ComposableMap>
+        </ComposableMap>
+      </div>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t bg-white px-4 py-3 text-xs text-muted-foreground">
         <span className="flex items-center gap-1.5">
