@@ -166,6 +166,36 @@ export const valueProps = [
   },
 ] as const;
 
+// Vehicle categories our fleet covers, matched to the services they
+// support. Deliberately no fleet size, brands, or models — we don't publish
+// those specifics.
+export const fleetCategories = [
+  {
+    icon: "Trailer",
+    title: "Articulated Trucks & Trailers",
+    description:
+      "Full and part truckload capacity for long-haul freight between cities and across borders.",
+  },
+  {
+    icon: "PackageCheck",
+    title: "Delivery Vans & Light Trucks",
+    description:
+      "Sized for smaller, time-sensitive loads on last-mile and urban delivery routes.",
+  },
+  {
+    icon: "Container",
+    title: "Flatbed & Low-Bed Trailers",
+    description:
+      "Specialized capacity for oversized construction, agricultural, and industrial equipment.",
+  },
+  {
+    icon: "Warehouse",
+    title: "Distribution & Handling Support",
+    description:
+      "Pick-and-pack and loading support tied directly into our warehousing and distribution jobs.",
+  },
+] as const;
+
 export const aboutValues = [
   {
     icon: "Target",
